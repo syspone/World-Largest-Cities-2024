@@ -1,0 +1,33 @@
+// =============================================================================
+// Configurações de execução do projeto (painel "Run and Debug" do Antigravity)
+// -----------------------------------------------------------------------------
+// Com "World Largest Cities" escolhido, o F5 roda o projeto SEMPRE, não importa
+// qual arquivo esteja aberto. Para parar: Shift+F5.
+// =============================================================================
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            // Nome que aparece na lista do painel "Run and Debug"
+            "name": "World Largest Cities",
+
+            // Quem executa: a extensão Python Debugger (debugpy)
+            "type": "debugpy",
+
+            // "launch" = iniciar um programa novo
+            "request": "launch",
+
+            // O mesmo que "python -m world_largest_cities.main"
+            "module": "world_largest_cities.main",
+
+            // Pasta onde o comando roda: a raiz do projeto
+            "cwd": "${workspaceFolder}",
+
+            // Mostra a saída no terminal de dentro do Antigravity
+            "console": "integratedTerminal",
+
+            // Ao depurar, para só no código do projeto, não dentro do pandas
+            "justMyCode": true
+        }
+    ]
+}
