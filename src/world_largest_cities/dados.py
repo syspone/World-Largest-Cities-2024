@@ -20,5 +20,9 @@ def carregar_dados() -> pd.DataFrame:
     df = pd.read_csv(ARQUIVO_CSV, index_col=0)
     df = df.rename(columns=COLUNAS)
 
+    # Quantas pessoas a cidade ganhou (ou perdeu, se negativo) de 2023 para 2024
     df["variacao_absoluta"] = df["pop_2024"] - df["pop_2023"]
+
+    # Posição de cada cidade no ranking de 2024 (1 = a maior)
+    df["ranking"] = df["pop_2024"].rank(ascending=False, method="min").astype(int)
     return df
