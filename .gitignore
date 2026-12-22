@@ -9,9 +9,8 @@ __pycache__/
 .ruff_cache/
 *.egg-info/
 
-# Dados brutos fora do git (mantém só a pasta)
-Data/*
-!Data/.gitkeep
+# Dados: o CSV vai para o git (licença CC0, 36 KB), porque o painel
+# na nuvem precisa dele. Arquivos novos em Data/ entram só se forem adicionados.
 
 # Notebooks e IDEs
 .ipynb_checkpoints/

@@ -1,16 +1,18 @@
+# Só o que o painel precisa para rodar (é isto que o Render instala).
+# Ferramentas de desenvolvimento ficam em requirements-dev.txt
+
 # Configuração
 python-dotenv==1.2.4
 
 # Dados e gráficos
 pandas==3.1.1
+numpy==2.5.5
 plotly==7.1.0
 dash==4.5.2
-jinja2==3.1.6
 
-# Notebook
-ipykernel==7.4.0
-nbformat==5.11.1
+# Servidor web de produção
+gunicorn==27.0.1
 
-# Qualidade
-pytest==9.2.0
-ruff==0.17.6
+# O próprio projeto (pasta src/). Precisa ser "-e" (editável): assim o
+# config.py continua dentro do projeto e acha a pasta Data/
+-e .

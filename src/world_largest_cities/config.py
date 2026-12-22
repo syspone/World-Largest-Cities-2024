@@ -16,3 +16,8 @@ PASTA_DADOS = RAIZ / "Data"
 ARQUIVO_CSV = PASTA_DADOS / os.getenv(
     "ARQUIVO_CSV", "World Largest Cities by Population 2024.csv"
 )
+
+# Modo de depuração do painel: recarrega sozinho e mostra erros na página.
+# Ligado só no seu computador (DEBUG=true no .env); na nuvem fica desligado,
+# porque mostraria detalhes do código para qualquer visitante.
+DEBUG = os.getenv("DEBUG", "false").lower() == "true"
