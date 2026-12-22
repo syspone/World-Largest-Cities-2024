@@ -88,6 +88,8 @@ def grafico_crescimento(df: pd.DataFrame, n: int = 10) -> Figure:
     extremos = pd.concat(
         [df.nlargest(n, "crescimento"), df.nsmallest(n, "crescimento")]
     )
+    # Com poucas cidades, a mesma pode cair nas duas listas: fica uma vez só
+    extremos = extremos[~extremos.index.duplicated()]
 
     # Rótulo da cor: crescimento positivo ou negativo
     extremos = extremos.assign(
