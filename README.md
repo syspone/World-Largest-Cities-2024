@@ -3,9 +3,10 @@
 Análise da população das 801 maiores cidades do mundo (2023 e 2024), com pandas,
 Plotly e um painel interativo em Dash.
 
-**Painel no ar:** _link entra aqui depois da publicação no Render_
+**Painel no ar:** <https://world-largest-cities-2024.onrender.com>
+(no plano gratuito, a primeira abertura pode levar cerca de um minuto)
 
-<!-- Captura de tela do painel: salvar em docs/painel.png depois da publicação -->
+[![Painel interativo com filtros, números principais e gráficos das maiores cidades](docs/painel.png)](https://world-largest-cities-2024.onrender.com)
 
 ## Principais achados
 
