@@ -1,5 +1,7 @@
 """Gráficos Plotly do projeto, usados no notebook e no dashboard."""
 
+import textwrap
+
 import numpy as np
 import pandas as pd
 import plotly.express as px
@@ -13,6 +15,58 @@ ROTULOS = {
     "pop_2023": "População (2023)",
     "crescimento": "Crescimento",
 }
+
+# Quantas letras cabem em uma linha do título na tela de um celular
+LETRAS_POR_LINHA = 38
+
+
+def quebrar_titulo(texto: str) -> str:
+    """Divide o título em linhas curtas; <br> é a quebra de linha do Plotly."""
+    return "<br>".join(textwrap.wrap(texto, LETRAS_POR_LINHA))
+
+
+def faixa_com_folga(valores: pd.Series) -> list[float]:
+    """Início e fim do eixo, com 25% de sobra para o número ao lado da barra."""
+    # O zero entra sempre; valores negativos ganham a sobra do lado esquerdo
+    return [min(0, valores.min()) * 1.25, max(0, valores.max()) * 1.25]
+
+
+def ordenar_cidades(fig: Figure, dados: pd.DataFrame, coluna: str) -> None:
+    """Põe a maior barra no topo e mostra só as cidades de dados."""
+    cidades = dados.sort_values(coluna)["cidade"].tolist()
+    # Ao trocar o filtro, o navegador guarda os nomes do gráfico anterior.
+    # A lista fixa a ordem, e o range corta o que sobrou fora dela.
+    fig.update_yaxes(
+        categoryorder="array",
+        categoryarray=cidades,
+        range=[-0.5, len(cidades) - 0.5],
+    )
+
+
+def ajustar_para_celular(fig: Figure) -> Figure:
+    """Deixa o gráfico legível em tela estreita, sem piorar no computador."""
+    fig.update_layout(
+        # Título quebrado em linhas e encostado na esquerda
+        title={
+            "text": quebrar_titulo(fig.layout.title.text),
+            "x": 0,
+            "xref": "container",
+            "font_size": 15,
+        },
+        # Legenda deitada no rodapé: a largura toda fica para as barras
+        legend={
+            "orientation": "h",
+            "yref": "container",
+            "y": 0,
+            "yanchor": "bottom",
+            "x": 0,
+        },
+        # Margens laterais pequenas; os nomes das cidades abrem o espaço deles
+        margin={"l": 10, "r": 10, "t": 90, "b": 10},
+        # Arrastar o dedo rola a página, em vez de dar zoom no gráfico
+        dragmode=False,
+    )
+    return fig
 
 
 def grafico_top_cidades(df: pd.DataFrame, n: int = 15) -> Figure:
@@ -30,9 +84,10 @@ def grafico_top_cidades(df: pd.DataFrame, n: int = 15) -> Figure:
         title=f"As {n} maiores cidades do mundo em 2024",
     )
     fig.update_traces(texttemplate="%{text:.3s}", textposition="outside")
-    fig.update_yaxes(categoryorder="total ascending")
+    fig.update_xaxes(range=faixa_com_folga(top["pop_2024"]))
+    ordenar_cidades(fig, top, "pop_2024")
     fig.update_layout(height=max(400, n * 35), separators=",.")
-    return fig
+    return ajustar_para_celular(fig)
 
 
 def grafico_mapa_paises(por_pais: pd.DataFrame) -> Figure:
@@ -70,6 +125,11 @@ def grafico_mapa_paises(por_pais: pd.DataFrame) -> Figure:
     # Legenda de cores com números legíveis em vez de 6, 7, 8 (o log)
     fig.update_coloraxes(
         colorbar_title="População",
+        # Barra de cores deitada embaixo do mapa, para ele usar a largura toda
+        colorbar_orientation="h",
+        colorbar_y=-0.05,
+        colorbar_yanchor="top",
+        colorbar_thickness=15,
         colorbar_tickvals=[6, 7, 8],
         colorbar_ticktext=["1 mi", "10 mi", "100 mi"],
     )
@@ -77,8 +137,8 @@ def grafico_mapa_paises(por_pais: pd.DataFrame) -> Figure:
     # Gira o mapa para o meridiano de Greenwich (Américas à esquerda)
     fig.update_geos(projection_rotation_lon=0)
 
-    fig.update_layout(height=550, separators=",.")
-    return fig
+    fig.update_layout(height=450, separators=",.")
+    return ajustar_para_celular(fig)
 
 
 # Seção 2 do notebook: quem mais cresce e quem encolhe
@@ -117,9 +177,9 @@ def grafico_crescimento(df: pd.DataFrame, n: int = 10) -> Figure:
         ),
     )
     fig.update_xaxes(tickformat=".1%")  # 0.0582 vira 5,8%
-    fig.update_yaxes(categoryorder="total ascending")
+    ordenar_cidades(fig, extremos, "crescimento")
     fig.update_layout(height=max(400, 2 * n * 30), separators=",.", legend_title="")
-    return fig
+    return ajustar_para_celular(fig)
 
 
 # Seção 3 do notebook: quantas pessoas cada cidade ganhou em um ano
@@ -147,6 +207,7 @@ def grafico_variacao_absoluta(df: pd.DataFrame, n: int = 10) -> Figure:
         ),
     )
     fig.update_traces(texttemplate="%{text:.3s}", textposition="outside")
-    fig.update_yaxes(categoryorder="total ascending")
+    fig.update_xaxes(range=faixa_com_folga(top["variacao_absoluta"]))
+    ordenar_cidades(fig, top, "variacao_absoluta")
     fig.update_layout(height=max(400, n * 40), separators=",.")
-    return fig
+    return ajustar_para_celular(fig)

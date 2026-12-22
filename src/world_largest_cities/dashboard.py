@@ -19,6 +19,7 @@ from world_largest_cities.graficos import (
     grafico_mapa_paises,
     grafico_top_cidades,
     grafico_variacao_absoluta,
+    quebrar_titulo,
 )
 
 # -----------------------------------------------------------------------------
@@ -190,12 +191,19 @@ def atualizar_graficos(paises, n):
 
     # Os títulos de graficos.py falam do mundo todo; com filtro, deixam de valer
     if paises:
-        top.update_layout(title="Maiores cidades dos países escolhidos em 2024")
+        # title_text troca só o texto e mantém a posição e o tamanho da letra
+        top.update_layout(
+            title_text=quebrar_titulo("Maiores cidades dos países escolhidos em 2024")
+        )
         crescimento.update_layout(
-            title="Maiores e menores taxas de crescimento dos países escolhidos"
+            title_text=quebrar_titulo(
+                "Maiores e menores taxas de crescimento dos países escolhidos"
+            )
         )
         variacao.update_layout(
-            title="Maiores variações de moradores dos países escolhidos"
+            title_text=quebrar_titulo(
+                "Maiores variações de moradores dos países escolhidos"
+            )
         )
     return top, crescimento, variacao
 
