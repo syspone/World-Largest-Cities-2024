@@ -19,6 +19,12 @@ ROTULOS = {
 # Quantas letras cabem em uma linha do título na tela de um celular
 LETRAS_POR_LINHA = 38
 
+# Cores que se leem tanto em fundo branco quanto em fundo preto. O modo escuro
+# do celular troca o fundo da página, mas não mexe nas letras dos gráficos.
+COR_TEXTO = "#757575"
+COR_GRADE = "rgba(128, 128, 128, 0.3)"
+TRANSPARENTE = "rgba(0, 0, 0, 0)"
+
 
 def quebrar_titulo(texto: str) -> str:
     """Divide o título em linhas curtas; <br> é a quebra de linha do Plotly."""
@@ -65,7 +71,16 @@ def ajustar_para_celular(fig: Figure) -> Figure:
         margin={"l": 10, "r": 10, "t": 90, "b": 10},
         # Arrastar o dedo rola a página, em vez de dar zoom no gráfico
         dragmode=False,
+        # Sem fundo próprio: o gráfico assume o fundo da página, claro ou escuro
+        font_color=COR_TEXTO,
+        title_font_color=COR_TEXTO,
+        paper_bgcolor=TRANSPARENTE,
+        plot_bgcolor=TRANSPARENTE,
+        legend_bgcolor=TRANSPARENTE,
+        # Botões de zoom e download no canto do gráfico
+        modebar={"bgcolor": TRANSPARENTE, "color": COR_TEXTO},
     )
+    fig.update_xaxes(gridcolor=COR_GRADE, zerolinecolor=COR_GRADE)
     return fig
 
 
@@ -135,7 +150,15 @@ def grafico_mapa_paises(por_pais: pd.DataFrame) -> Figure:
     )
 
     # Gira o mapa para o meridiano de Greenwich (Américas à esquerda)
-    fig.update_geos(projection_rotation_lon=0)
+    fig.update_geos(
+        projection_rotation_lon=0,
+        bgcolor=TRANSPARENTE,
+        landcolor=COR_GRADE,  # países sem cidade na lista
+        coastlinecolor=COR_TEXTO,
+        framecolor=COR_TEXTO,
+    )
+    # Contorno dos países no mesmo cinza, visível nos dois fundos
+    fig.update_traces(marker_line_color=COR_TEXTO, marker_line_width=0.5)
 
     fig.update_layout(height=450, separators=",.")
     return ajustar_para_celular(fig)
