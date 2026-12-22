@@ -1,0 +1,11 @@
+# Configuração do Render (https://render.com/docs/blueprint-spec)
+# O Render lê este arquivo e cria o serviço sozinho, sem preencher formulário.
+services:
+  - type: web                          # site que recebe visitantes
+    name: world-largest-cities-2024    # vira o começo do endereço .onrender.com
+    runtime: python
+    plan: free                         # dorme após 15 min sem acesso
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn world_largest_cities.dashboard:server
+    healthCheckPath: /                 # página que o Render testa para saber se subiu

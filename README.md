@@ -52,8 +52,8 @@ requirements-dev.txt        # + notebook, testes e ruff
 ## Como rodar
 
 ```bash
-git clone <endereço do repositório>
-cd <pasta do repositório>
+git clone https://github.com/syspone/World-Largest-Cities-2024.git
+cd World-Largest-Cities-2024
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements-dev.txt
