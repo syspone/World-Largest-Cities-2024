@@ -1,15 +1,34 @@
 // =============================================================================
 // Configurações de execução do projeto (painel "Run and Debug" do Cursor)
 // -----------------------------------------------------------------------------
-// Com "World Largest Cities" escolhido, o F5 roda o projeto SEMPRE, não importa
-// qual arquivo esteja aberto. Para parar: Shift+F5.
+// O F5 roda a opção escolhida na lista, não importa qual arquivo esteja aberto:
+//   - Painel World Largest Cities: abre o painel no navegador
+//   - Resumo no terminal: mostra os números principais (main.py)
+// Para parar: Shift+F5.
 // =============================================================================
 {
     "version": "0.2.0",
     "configurations": [
         {
+            // Painel Dash: F5 sobe o servidor e abre o navegador sozinho
+            "name": "Painel World Largest Cities",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "world_largest_cities.dashboard",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            // Quando o terminal mostrar "Dash is running on http://...",
+            // o Cursor abre esse endereço no navegador
+            "serverReadyAction": {
+                "pattern": "Dash is running on (https?://\\S+)",
+                "uriFormat": "%s",
+                "action": "openExternally"
+            }
+        },
+        {
             // Nome que aparece na lista do painel "Run and Debug"
-            "name": "World Largest Cities",
+            "name": "Resumo no terminal",
 
             // Quem executa: a extensão Python Debugger (debugpy)
             "type": "debugpy",
@@ -28,23 +47,6 @@
 
             // Ao depurar, para só no código do projeto, não dentro do pandas
             "justMyCode": true
-        },
-        {
-            // Painel Dash: F5 sobe o servidor e abre o navegador sozinho
-            "name": "Painel World Largest Cities",
-            "type": "debugpy",
-            "request": "launch",
-            "module": "world_largest_cities.dashboard",
-            "cwd": "${workspaceFolder}",
-            "console": "integratedTerminal",
-            "justMyCode": true,
-            // Quando o terminal mostrar "Dash is running on http://...",
-            // o Cursor abre esse endereço no navegador
-            "serverReadyAction": {
-                "pattern": "Dash is running on (https?://\\S+)",
-                "uriFormat": "%s",
-                "action": "openExternally"
-            }
         }
     ]
 }
