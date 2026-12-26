@@ -1,0 +1,257 @@
+/* Aparência do painel. O Dash carrega este arquivo sozinho. */
+
+html:root {
+    --fundo: #0b0c0d;
+    --painel: #242527;
+    --cartao: #17181b; /* o mesmo COR_CARTAO do tema.py */
+    --borda: #2c2f34;
+    --texto: #f2f3f5;
+    --texto-fraco: #a9adb5;
+    --verde: #1ec8b4;
+
+    /* Cores internas dos filtros do Dash (lista de países e régua) */
+    --Dash-Fill-Inverse-Strong: #1d1f23;
+    --Dash-Fill-Interactive-Strong: #1ec8b4;
+    --Dash-Fill-Interactive-Weak: rgba(30, 200, 180, 0.12);
+    --Dash-Fill-Primary-Hover: rgba(255, 255, 255, 0.06);
+    --Dash-Fill-Primary-Active: rgba(255, 255, 255, 0.1);
+    --Dash-Fill-Disabled: rgba(255, 255, 255, 0.15);
+    --Dash-Stroke-Strong: rgba(255, 255, 255, 0.3);
+    --Dash-Stroke-Weak: rgba(255, 255, 255, 0.12);
+    --Dash-Text-Primary: #f2f3f5;
+    --Dash-Text-Strong: #ffffff;
+    --Dash-Text-Weak: #a9adb5;
+    --Dash-Text-Disabled: #7d828b;
+    color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: Montserrat, "Segoe UI", system-ui, sans-serif;
+}
+
+/* --- Estrutura: barra lateral + painel ---------------------------------- */
+
+.pagina {
+    display: flex;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 12px 12px 12px 0;
+}
+
+main {
+    flex: 1;
+    min-width: 0;
+    padding: 20px;
+    background: var(--painel);
+    border-radius: 20px;
+}
+
+h1 { margin: 0; font-size: 22px; font-weight: 600; }
+.nota { margin: 6px 0 0; font-size: 13px; color: var(--texto-fraco); }
+
+.barra-lateral {
+    position: sticky;
+    top: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 72px;
+    height: calc(100vh - 24px);
+    padding: 12px 0;
+}
+
+.barra-lateral button {
+    padding: 8px;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.barra-lateral button:hover { background: rgba(245, 220, 122, 0.14); }
+.barra-lateral button:focus-visible { outline: 2px solid #f5dc7a; }
+
+.barra-lateral img {
+    display: block;
+    width: 30px;
+    filter: drop-shadow(0 0 5px rgba(245, 200, 80, 0.55));
+}
+
+.logo { margin-top: auto; }
+
+/* --- Filtros ------------------------------------------------------------- */
+
+.filtros { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 18px; }
+.filtros.escondido { display: none; }
+.filtros > div > label { display: block; margin-bottom: 6px; font-size: 13px; }
+.filtro-paises { flex: 2; min-width: 260px; }
+.filtro-n { flex: 1; min-width: 260px; }
+
+/* --- Cartões: a base e o destaque ao passar o mouse ---------------------- */
+
+.cartao {
+    --cor: var(--verde);
+    position: relative;
+    min-width: 0;
+    background: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cartao:hover {
+    transform: translateY(-4px);
+    border-color: var(--cor);
+    border-color: color-mix(in srgb, var(--cor) 65%, transparent);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.45),
+        0 0 18px color-mix(in srgb, var(--cor) 22%, transparent);
+}
+
+.ambar { --cor: #ffb84d; }
+.verde { --cor: #1ec8b4; }
+.rosa { --cor: #f0707c; }
+.roxo { --cor: #a86fc0; }
+
+/* --- Números principais -------------------------------------------------- */
+
+.numeros {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 18px 0 28px;
+}
+
+.cartao-numero {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0c0d0e 35%, #1b1c1f);
+}
+
+/* Brilho colorido no canto; fica mais forte com o mouse em cima */
+.cartao-numero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 100% 0, var(--cor), transparent 55%);
+    opacity: 0.4;
+    transition: opacity 0.25s ease;
+}
+
+.cartao-numero:hover::before { opacity: 0.6; }
+.cartao-numero > * { position: relative; }
+
+.cartao-icone {
+    flex: none;
+    padding: 8px;
+    border-radius: 10px;
+    background: var(--cor);
+}
+
+.cartao-icone img { display: block; width: 24px; }
+.cartao-titulo { font-size: 13px; color: #d5d8dd; }
+.cartao-valor { margin-top: 4px; font-size: 25px; font-weight: 700; }
+
+/* --- Gráficos ------------------------------------------------------------ */
+
+.graficos {
+    display: grid;
+    grid-template-columns: 1.2fr 1.1fr 1.1fr;
+    grid-template-areas:
+        "top  top      crescimento"
+        "mapa variacao crescimento";
+    gap: 26px 16px;
+    margin-bottom: 16px;
+}
+
+.area-top { grid-area: top; }
+.area-crescimento { grid-area: crescimento; }
+.area-mapa { grid-area: mapa; }
+.area-variacao { grid-area: variacao; }
+
+.cartao-grafico { padding: 20px 12px 10px; border-top-color: #1b6f66; }
+
+.etiqueta {
+    position: absolute;
+    z-index: 2;
+    top: -13px;
+    left: -4px;
+    padding: 5px 14px;
+    border-radius: 8px;
+    background: var(--verde);
+    color: #06211e;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Gráfico que ocupa toda a altura do cartão, qualquer que seja ela */
+.cartao-grafico:has(.preenche) { min-height: 360px; }
+
+.preenche {
+    position: absolute !important;
+    inset: 20px 12px 10px;
+    height: auto !important;
+}
+
+/* --- Rodapé com a assinatura --------------------------------------------- */
+
+.rodape {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #3a3d44;
+    font-size: 13px;
+    color: var(--texto-fraco);
+}
+
+.rodape a { color: #f5dc7a; text-decoration: none; }
+.rodape a:hover { text-decoration: underline; }
+.rodape .marca { font-weight: 700; letter-spacing: 0.12em; }
+
+/* --- Telas menores ------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+    .numeros { grid-template-columns: repeat(2, 1fr); }
+    .graficos {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "top" "crescimento" "mapa" "variacao";
+    }
+    .area-crescimento { min-height: 760px !important; }
+}
+
+@media (max-width: 640px) {
+    .pagina { flex-direction: column; padding: 0; }
+    .barra-lateral {
+        position: static;
+        flex-direction: row;
+        width: 100%;
+        height: auto;
+        padding: 8px 14px;
+    }
+    .logo { margin: 0 0 0 auto; }
+    main { padding: 16px 12px; border-radius: 20px 20px 0 0; }
+    .numeros { gap: 12px; }
+    .cartao-numero { flex-direction: column; gap: 10px; padding: 12px; }
+    .cartao-valor { font-size: 19px; }
+    .etiqueta { left: 8px; }
+}
+
+/* Quem pede menos animação no sistema recebe só a troca de cor */
+@media (prefers-reduced-motion: reduce) {
+    .cartao, .cartao-numero::before { transition: none; }
+    .cartao:hover { transform: none; }
+}
